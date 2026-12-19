@@ -1,0 +1,78 @@
+/* 헤더, 경고 줄무늬, 3단 레이아웃, 모바일 전환 */
+.topbar {
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 32px;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-logo { display: block; }
+.brand-title { margin: 0; font-size: 26px; letter-spacing: 1px; line-height: 1.1; }
+.brand-sub { font-size: 12px; color: var(--muted-light); letter-spacing: 1px; }
+.topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.hazard {
+  height: 10px;
+  background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, var(--ink) 14px 28px);
+}
+
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.columns { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.zones-col { flex: 1 1 220px; max-width: 260px; display: flex; flex-direction: column; gap: 8px; }
+.rack-col { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.side-col { flex: 1 1 280px; max-width: 340px; display: flex; flex-direction: column; gap: 20px; }
+
+.mobile-bar { display: none; }
+
+/* 태블릿: 오른쪽 패널을 아래로 */
+@media (max-width: 1180px) {
+  .side-col { max-width: none; flex-basis: 100%; flex-direction: row; flex-wrap: wrap; }
+  .side-col > .panel { flex: 1 1 280px; }
+}
+
+/* 모바일 */
+@media (max-width: 760px) {
+  body { padding-bottom: 84px; }
+  .topbar { padding: 14px 16px; }
+  .brand-title { font-size: 22px; }
+  .topbar-actions { width: 100%; }
+  .topbar-actions .search { flex: 1; width: auto; }
+  .topbar-actions .btn { display: none; }
+  .hazard { height: 8px; }
+  .page { padding: 14px 16px 24px; }
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .zones-col { max-width: none; flex-basis: 100%; }
+  .zone-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rule-box { display: none; }
+  .rack-head { flex-direction: column; align-items: stretch !important; }
+  .side-col { flex-direction: column; }
+
+  .mobile-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    padding: 12px 16px 16px;
+    background: var(--concrete);
+    border-top: 2px solid var(--ink);
+    z-index: 10;
+  }
+  .mobile-bar .btn { height: 52px; font-size: 16px; }
+}
